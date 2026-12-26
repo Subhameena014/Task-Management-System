@@ -61,7 +61,7 @@ Postman collection: `Task-Management-System-API.json`
 
 ## Environment Variables
 
-See `.env.example` for the required configuration.
+See `.env` for the required configuration.
 
 Never upload your actual `.env` file or database credentials.
 
