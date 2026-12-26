@@ -1,19 +1,31 @@
-
 const express = require("express");
 const dotenv = require("dotenv");
+
+// Load environment variables first
+dotenv.config();
+
 const connectDB = require("./config/db");
 const errorMiddleware = require("./middleware/errorMiddleware");
-
-// Load environment variables
-dotenv.config();
 
 // Initialize Express
 const app = express();
 const taskRoutes = require("./routes/taskRoutes");
 
-// Middleware to read JSON data
+// Middleware
 app.use(express.json());
+
+// API routes
 app.use("/api/tasks", taskRoutes);
+
+// Home route
+app.get("/", (req, res) => {
+    res.status(200).json({
+        message: "Welcome to Task Management System API!"
+    });
+});
+
+// Error handling middleware
+app.use(errorMiddleware);
 
 // Connect to MongoDB and start server
 const startServer = async () => {
@@ -31,13 +43,5 @@ const startServer = async () => {
         process.exit(1);
     }
 };
-
-// Home route
-app.get("/", (req, res) => {
-    res.status(200).json({
-        message: "Welcome to Task Management System API!"
-    });
-});
-app.use(errorMiddleware);
 
 startServer();
