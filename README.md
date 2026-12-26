@@ -115,4 +115,16 @@ Postman API testing screenshots are available in the `Screenshots` folder.
 The project requires the following environment variables:
 
 - `PORT`
-- `
+- `MONGO_URI`
+
+Refer to `.env.example` for the configuration format.
+
+**Note:** The actual `.env` file containing database credentials is excluded from GitHub.
+
+## AI Assistance
+
+AI tools were used for learning, understanding concepts, debugging errors and guidance during project development. The API endpoints were implemented and tested using Postman.
+
+## Author
+
+Subhameena
