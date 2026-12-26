@@ -1,20 +1,11 @@
-# Task Management System
+# Task Management System API
 
-A REST API-based Task Management System built using Node.js, Express.js and MongoDB. This project allows users to create, view, update, delete, search and manage tasks based on their status and priority.
+A RESTful Task Management System built using Node.js, Express.js, and MongoDB. This API allows users to create, view, update, delete, search, filter, and sort tasks.
 
-## Features
+## Live API
 
-- Create new tasks
-- View all tasks
-- Retrieve a single task using its ID
-- Update existing tasks
-- Delete tasks
-- Filter tasks by status and priority
-- Search tasks by title
-- Sort tasks by creation date and due date
-- View task statistics
-- Input validation and error handling
-- MongoDB database integration
+**Base URL:**  
+https://task-management-system-eqhz.onrender.com
 
 ## Technologies Used
 
@@ -23,108 +14,76 @@ A REST API-based Task Management System built using Node.js, Express.js and Mong
 - MongoDB Atlas
 - Mongoose
 - Postman
-- Git and GitHub
 
-## Project Structure
+## Features
 
-```text
-TaskManagementSystem/
-├── config/
-├── controllers/
-├── middleware/
-├── models/
-├── routes/
-├── Screenshots/
-├── .env.example
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── server.js
-├── README.md
-└── Task Management System API.postman_collection.json
-```
-
-## Installation and Setup
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Subhameena014/Task-Management-System.git
-   ```
-
-2. Navigate to the project folder:
-
-   ```bash
-   cd Task-Management-System
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Create a `.env` file in the root directory using `.env.example` as a reference.
-
-5. Add your MongoDB connection string and port to the `.env` file.
-
-6. Start the server:
-
-   ```bash
-   npm run dev
-   ```
+- Create a new task
+- Retrieve all tasks
+- Retrieve a single task by ID
+- Update task details
+- Delete tasks
+- Filter tasks by status and priority
+- Search tasks
+- Sort tasks by date and due date
+- View task statistics
+- Error handling and input validation
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/tasks` | Create a task |
+| GET | `/` | Welcome message |
 | GET | `/api/tasks` | Get all tasks |
-| GET | `/api/tasks/:id` | Get a single task |
-| PATCH | `/api/tasks/:id` | Update a task |
+| POST | `/api/tasks` | Create a task |
+| GET | `/api/tasks/:id` | Get a task by ID |
+| PUT/PATCH | `/api/tasks/:id` | Update a task |
 | DELETE | `/api/tasks/:id` | Delete a task |
 | GET | `/api/tasks/stats` | Get task statistics |
 
-### Additional Query Parameters
+*Additional filtering, searching, and sorting options are available through query parameters.*
 
-- `?status=Pending` – Filter by status
-- `?priority=High` – Filter by priority
-- `?search=Node.js` – Search tasks
-- `?sort=latest` – Sort latest tasks
-- `?sort=oldest` – Sort oldest tasks
-- `?sort=dueDate` – Sort by due date
+## Postman API Testing
 
-## Database
+The Postman collection is included in this repository.
 
-MongoDB Atlas is used to store task information. Mongoose is used for database connectivity and schema management.
+**Collection file:** `Task Management System API.postman_collection.json`
 
-## API Testing
+To test the API:
 
-All API endpoints are tested using Postman.
-
-The exported Postman collection is included in this repository:
-
-`Task Management System API.postman_collection.json`
+1. Open Postman.
+2. Click **Import**.
+3. Select the Postman collection JSON file from this repository.
+4. Use the live base URL: `https://task-management-system-eqhz.onrender.com`.
+5. Run the requests to test the API endpoints.
 
 ## Screenshots
 
-Postman API testing screenshots are available in the `Screenshots` folder.
+API testing screenshots are available in the `Screenshots` folder.
 
-## Environment Variables
+## Run Locally
 
-The project requires the following environment variables:
+1. Clone this repository.
+2. Install dependencies:
 
-- `PORT`
-- `MONGO_URI`
+   `npm install`
 
-Refer to `.env.example` for the configuration format.
+3. Create a `.env` file in the project root:
 
-**Note:** The actual `.env` file containing database credentials is excluded from GitHub.
+   ```env
+   PORT=5000
+   MONGO_URI=your_mongodb_connection_string
+   ```
+
+4. Start the server:
+
+   `npm start`
+
+The API will run at `http://localhost:5000`.
 
 ## AI Assistance
 
-AI tools were used for learning, understanding concepts, debugging errors and guidance during project development. The API endpoints were implemented and tested using Postman.
+AI tools were used for learning support, guidance, debugging, and documentation during project development.
 
 ## Author
 
-Subhameena
+Developed as an individual project.
